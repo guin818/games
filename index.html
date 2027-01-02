@@ -69,6 +69,7 @@ input{font:inherit;font-size:17px;color:var(--ink);-webkit-user-select:text;user
 .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700}
 .ico{width:min(19vw,72px);aspect-ratio:1;border-radius:27%;display:flex;align-items:center;justify-content:center;font-size:min(9vw,34px);background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),0 6px 16px rgba(0,0,0,.28);transition:transform .12s}
 .app:active .ico{transform:scale(.9)}
+.grid .app:last-child:nth-child(3n+1){grid-column:2}
 @media (max-height:700px){.ico{width:min(16vw,58px);font-size:27px}.grid{gap:10px}.acts{margin-top:8px}.act{height:46px}}
 
 /* 화면 */
@@ -94,27 +95,10 @@ input{font:inherit;font-size:17px;color:var(--ink);-webkit-user-select:text;user
 .ask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#25163f;z-index:2}
 .ask .emo{font-size:84px}
 
-/* 손전등 */
-#s-light{background:#000}
-#s-light .lamp{position:absolute;inset:0;background:#fff;transition:background .25s}
-#s-light .lamp.off{background:#000!important}
-#s-light .lamp.party{animation:party 1.6s linear infinite}
-@keyframes party{0%{background:#ff5a7a}20%{background:#ffd166}40%{background:#5fe3c0}60%{background:#7cc7ff}80%{background:#a78bfa}100%{background:#ff5a7a}}
-#s-light .back{background:rgba(0,0,0,.35);color:#fff}
-#s-light .top h2{display:none}
-#s-light .body{justify-content:flex-end}
+/* 독 */
 .dock{display:flex;gap:10px;padding:10px;border-radius:26px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .dot{width:46px;height:46px;border-radius:50%;background:var(--c);border:3px solid rgba(255,255,255,.25);font-size:22px}
 .dot.on{border-color:#fff;transform:scale(1.08)}
-
-/* 수평계 */
-.level{width:min(80vw,330px,48vh);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(95,227,192,.08),rgba(95,227,192,.02));border:3px solid rgba(255,255,255,.18)}
-.level::before,.level::after{content:"";position:absolute;background:rgba(255,255,255,.18)}
-.level::before{left:50%;top:6%;bottom:6%;width:2px;margin-left:-1px}
-.level::after{top:50%;left:6%;right:6%;height:2px;margin-top:-1px}
-.level .ring{position:absolute;inset:36%;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
-.level .bub{position:absolute;width:26%;height:26%;left:37%;top:37%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--mint) 40%,#2bb894 100%);box-shadow:0 8px 24px rgba(95,227,192,.45)}
-.level.flat{border-color:var(--mint);box-shadow:0 0 40px rgba(95,227,192,.35)}
 
 /* 소음 */
 .gauge{width:min(86vw,340px);position:relative}
@@ -248,8 +232,6 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </section>
 
   <nav class="grid">
-    <button class="app" data-open="light"><span class="ico" style="--c:var(--sun)">🔦</span>손전등</button>
-    <button class="app" data-open="level"><span class="ico" style="--c:var(--mint)">🫧</span>수평계</button>
     <button class="app" data-open="noise"><span class="ico" style="--c:var(--coral)">🔊</span>소음 측정</button>
     <button class="app" data-open="qr"><span class="ico" style="--c:var(--lav)">🔳</span>QR코드</button>
     <button class="app" data-open="pw"><span class="ico" style="--c:var(--pink)">🔑</span>비밀번호</button>
@@ -259,33 +241,6 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <button class="app" data-open="g2048"><span class="ico" style="--c:#ffb86b">🧩</span>2048</button>
   </nav>
 </main>
-
-<!-- 손전등 -->
-<section class="screen" id="s-light">
-  <div class="lamp" id="lamp"></div>
-  <header class="top"><button class="back">‹</button><h2>손전등</h2></header>
-  <div class="body">
-    <div class="dock" id="lDock">
-      <button class="dot on" style="--c:#ffffff" data-c="#ffffff"></button>
-      <button class="dot" style="--c:#ffe2a8" data-c="#ffe2a8"></button>
-      <button class="dot" style="--c:#ff3b3b" data-c="#ff3b3b"></button>
-      <button class="dot" style="--c:#3bff8a" data-c="#3bff8a"></button>
-      <button class="dot" style="--c:conic-gradient(#ff5a7a,#ffd166,#5fe3c0,#7cc7ff,#a78bfa,#ff5a7a)" data-c="party"></button>
-      <button class="dot" style="--c:#222" data-c="off">⏻</button>
-    </div>
-  </div>
-</section>
-
-<!-- 수평계 -->
-<section class="screen" id="s-level">
-  <header class="top"><button class="back">‹</button><h2>수평계</h2></header>
-  <div class="body">
-    <div class="level" id="lvl"><div class="ring"></div><div class="bub" id="bub"></div></div>
-    <div class="mega" id="lvlDeg">0.0<small>°</small></div>
-    <button class="btn" id="lvlZero">0 맞추기</button>
-    <div class="ask hide" id="lvlAsk"><div class="emo">🫧</div><button class="big" data-motion>시작</button></div>
-  </div>
-</section>
 
 <!-- 소음 -->
 <section class="screen" id="s-noise">
@@ -447,13 +402,7 @@ $('#nameModal').addEventListener('click',e=>{if(e.target.id==='nameModal')$('#na
 tickPet();setInterval(tickPet,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickPet()});
 
-/* ===== 손전등 ===== */
-let lampC='#ffffff';
-function paintLamp(){const l=$('#lamp');l.classList.toggle('off',lampC==='off');l.classList.toggle('party',lampC==='party');if(lampC!=='off'&&lampC!=='party')l.style.background=lampC}
-$('#lDock').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;$$('#lDock .dot').forEach(d=>d.classList.remove('on'));b.classList.add('on');lampC=b.dataset.c;paintLamp()});
-apps.light={open(){keepOn(true);paintLamp()},close(){keepOn(false)}};
-
-/* ===== 기울기 센서 (수평계·나침반) ===== */
+/* ===== 기울기 센서 (나침반) ===== */
 const ORI={b:null,g:null,wch:null,abs:null,alpha:null,absolute:false};let motionOn=false;
 const needPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
 function listen(){if(motionOn)return;motionOn=true;
@@ -467,18 +416,6 @@ function motionReady(askEl,cb){
 $$('[data-motion]').forEach(b=>b.addEventListener('click',()=>{
   DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted'){listen();$$('.ask[id$=Ask]').forEach(a=>{if(a.id==='lvlAsk'||a.id==='cAsk')a.classList.add('hide')});apps[cur]&&apps[cur].start&&apps[cur].start()}else toast('권한이 필요해요')}).catch(()=>toast('권한이 필요해요'));
 }));
-
-/* 수평계 */
-let lvOff=load('pk-lvl',{b:0,g:0}),lvRaf=0,lx=0,ly=0;
-apps.level={open(){keepOn(true);motionReady($('#lvlAsk'),()=>this.start())},start(){cancelAnimationFrame(lvRaf);const loop=()=>{
-  if(ORI.b!=null){const b=ORI.b-lvOff.b,g=ORI.g-lvOff.g,max=20;
-    let x=-g/max,y=-b/max;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}
-    lx+=(x-lx)*.2;ly+=(y-ly)*.2;const L=$('#lvl'),R=L.clientWidth*.37;
-    $('#bub').style.transform=`translate(${lx*R}px,${ly*R}px)`;
-    const deg=Math.hypot(b,g);$('#lvlDeg').innerHTML=deg.toFixed(1)+'<small>°</small>';L.classList.toggle('flat',deg<1)}
-  lvRaf=requestAnimationFrame(loop)};loop()},close(){cancelAnimationFrame(lvRaf);keepOn(false)}};
-$('#lvlZero').onclick=()=>{if(ORI.b==null)return;lvOff={b:ORI.b,g:ORI.g};save('pk-lvl',lvOff);toast('0으로 맞췄어요')};
-$('#lvlZero').addEventListener('contextmenu',e=>e.preventDefault());
 
 /* 나침반 */
 (function buildDial(){const g=$('#cDial');let s='<circle cx="150" cy="150" r="146" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.18)" stroke-width="3"/>';
